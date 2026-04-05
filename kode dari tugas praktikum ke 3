@@ -1,0 +1,78 @@
+class Karyawan:
+    """Class untuk merepresentasikan data karyawan"""
+    def __init__(self, nik, nama, jabatan):
+        self.nik = nik
+        self.nama = nama
+        self.jabatan = jabatan
+
+class SistemKaryawan:
+    """Class untuk mengelola daftar karyawan"""
+    def __init__(self):
+        self.database_karyawan = []
+
+    def tambah_karyawan(self, karyawan):
+        """Menambah objek karyawan ke list, cek duplikat NIK"""
+        for k in self.database_karyawan:
+            if k.nik == karyawan.nik:
+                print(f"Gagal: NIK {karyawan.nik} sudah terdaftar atas nama {k.nama}.")
+                return False
+        self.database_karyawan.append(karyawan)
+        print(f"Berhasil menambah karyawan: {karyawan.nama} (NIK: {karyawan.nik})")
+        return True
+
+    def cari_karyawan(self, nik):
+        """Mencari karyawan berdasarkan NIK"""
+        for karyawan in self.database_karyawan:
+            if karyawan.nik == nik:
+                return karyawan
+        return None
+
+    def tampilkan_semua(self):
+        """Menampilkan daftar karyawan dalam bentuk tabel sederhana"""
+        if not self.database_karyawan:
+            print("Belum ada data karyawan.")
+            return
+        
+        print("\n" + "="*50)
+        print(f"{'NIK':<15} {'Nama':<20} {'Jabatan':<15}")
+        print("-"*50)
+        for karyawan in self.database_karyawan:
+            print(f"{karyawan.nik:<15} {karyawan.nama:<20} {karyawan.jabatan:<15}")
+        print("="*50 + "\n")
+
+# Contoh penggunaan dan output program
+if __name__ == "__main__":
+    sistem = SistemKaryawan()
+    
+    # Menambah beberapa karyawan
+    k1 = Karyawan("101", "Budi Santoso", "Manager")
+    k2 = Karyawan("102", "Siti Aminah", "Staff IT")
+    k3 = Karyawan("103", "Agus Wijaya", "Staff HR")
+    
+    sistem.tambah_karyawan(k1)
+    sistem.tambah_karyawan(k2)
+    sistem.tambah_karyawan(k3)
+    
+    # Coba tambah dengan NIK duplikat
+    k4 = Karyawan("101", "Joko Susilo", "Staff Keuangan")
+    sistem.tambah_karyawan(k4)
+    
+    # Tampilkan semua karyawan
+    sistem.tampilkan_semua()
+    
+    # Cari karyawan berdasarkan NIK
+    print("--- Pencarian Karyawan ---")
+    nik_cari = "102"
+    hasil = sistem.cari_karyawan(nik_cari)
+    if hasil:
+        print(f"Ditemukan: NIK={hasil.nik}, Nama={hasil.nama}, Jabatan={hasil.jabatan}")
+    else:
+        print(f"Karyawan dengan NIK {nik_cari} tidak ditemukan.")
+    
+    # Cari NIK yang tidak ada
+    nik_cari = "999"
+    hasil = sistem.cari_karyawan(nik_cari)
+    if hasil:
+        print(f"Ditemukan: NIK={hasil.nik}, Nama={hasil.nama}, Jabatan={hasil.jabatan}")
+    else:
+        print(f"Karyawan dengan NIK {nik_cari} tidak ditemukan.")
